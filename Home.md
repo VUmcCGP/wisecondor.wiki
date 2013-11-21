@@ -47,9 +47,12 @@ The script was written rather rapidly and this never really seemed a problem to 
 ## Understanding the input
 
 ### There is no read depth normalization, how can you compare samples this way?
-There is read depth normalization, but it's done implicitly by the LOWESS GC-Correction. I previously had a seperate step to normalize the data (which was only useful after applying the RETRO-filter due to the _read-towers_ or _spikes_ in the data), but I decided to remove it as I applied LOWESS using a division: 
-`correctedValue = sample[chrom][bin]/lowessCurve.pop(0)`
+There is read depth normalization, but it's done implicitly by the LOWESS GC-Correction. WISECONDOR previously had a seperate step to normalize the data (which was only useful after applying the RETRO-filter due to the _read-towers_ or _spikes_ in the data), but I decided to remove it as I applied LOWESS using a division: 
+`correctedValue = sample[chrom][bin]/lowessCurve.pop(0)`.
 As the actual read count of any bin gets scaled to about 1 using this step, the separate normalization step became obsolete, results with and without normalizing the data prior to GC-Correction showed no differences.
+
+### What happens if there is not enough fetal DNA present?
+Not much, WISECONDOR will probably not report any aberrated bins (not ones that are fetal anyway) but it won't check for fetal percentages, it simply assumes there is enough.
 
 ## Understanding the output
 
@@ -70,3 +73,8 @@ True, during development I just wanted a quick overview of my results without wa
 ### What do the lines in Z-Score plots actually show?
 The deviation for any bin compared to its reference. The blue one shows the per bin tested deviations. To get a rough idea of the meaning of this, consider it this way: A high spike shows that that bin is strongly increased when compared to what it should be and what deviation is expected. A bin for which its reference set of bins has a lot of variation will therefore show a smaller spike than a bin that increased just as much but has a more stable set of reference bins. It is not a direct comparison, and it does not show the actual increase for any area, it shows how WISECONDOR looks at that area. Plots that show actual read frequencies for bins do not provide a lot of information as the small change in read depth caused by a fetal aberration often gets completely overruled by natural fluctuations in the read depth data. <br />
 The red line shows the windowed approach, which basically just combines a set of results shown in the blue line and determines how much this set deviates. A group of deviating bins shown in blue will therefore result in a strongly deviating red line, hence the visual correlation between the two.
+
+### I found a 10-20 Mb area using the sliding window, but the plots only show a huge narrow spike
+That is considered an artifact. If it shows up in just one sample for that area, the pregnant woman is likely the cause of this: <br />
+If a maternal CNV is large enough to cover more than one bin and make up for a relatively large part of the bins total covered area, it will appear as an aberrated area in WISECONDOR. The windowed method removes the highest bin from it's window but two subsequent spiking bins will leave the window with a strongly deviating value, which will then influence the total Z-Score for all bins close to it. <br />
+If the spike does show up in several samples, the reference set used may seem more stable in this area than the tested samples. This structural artifact can be removed by adding more samples to the reference set, allowing WISECONDOR to learn about the spikyness in this area.
