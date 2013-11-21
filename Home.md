@@ -49,7 +49,10 @@ The script was written rather rapidly and this never really seemed a problem to 
 ### There is no read depth normalization, how can you compare samples this way?
 There is read depth normalization, but it's done implicitly by the LOWESS GC-Correction. WISECONDOR previously had a seperate step to normalize the data (which was only useful after applying the RETRO-filter due to the _read-towers_ or _spikes_ in the data), but I decided to remove it as I applied LOWESS using a division: 
 `correctedValue = sample[chrom][bin]/lowessCurve.pop(0)`.
-As the actual read count of any bin gets scaled to about 1 using this step, the separate normalization step became obsolete, results with and without normalizing the data prior to GC-Correction showed no differences.
+As the actual read count of any bin gets scaled to about 1 using this step, the separate normalization step became obsolete, results with and without normalizing the data prior to GC-Correction showed no noticable differences.
+
+### You state you are mapping your data with 0 mismatches allowed
+The data we obtained from our lab contains enough reads to allow us to use this setting. We prefer using only the highest reliable data we can get over more, less reliably mapped data. Of course, you are free to test WISECONDOR with mismatches allowed, just make sure your reference set is build using the same settings as your test samples. WISECONDOR does not care for these mismatches, it only counts reads based on their position on the genome.
 
 ### What happens if there is not enough fetal DNA present?
 Not much, WISECONDOR will probably not report any aberrated bins (not ones that are fetal anyway) but it won't check for fetal percentages, it simply assumes there is enough.
@@ -76,5 +79,5 @@ The red line shows the windowed approach, which basically just combines a set of
 
 ### I found a 10-20 Mb area using the sliding window, but the plots only show a huge narrow spike
 That is considered an artifact. If it shows up in just one sample for that area, the pregnant woman is likely the cause of this: <br />
-If a maternal CNV is large enough to cover more than one bin and make up for a relatively large part of the bins total covered area, it will appear as an aberrated area in WISECONDOR. The windowed method removes the highest bin from it's window but two subsequent spiking bins will leave the window with a strongly deviating value, which will then influence the total Z-Score for all bins close to it. <br />
+If a maternal CNV is large enough to cover more than one bin and makes up for a relatively large part of the bins total covered area, it will appear as an aberrated area in WISECONDOR. The windowed method removes the highest bin from it's window but two subsequent spiking bins will leave the window with a strongly deviating value, which will then influence the total Z-Score for all bins close to it. <br />
 If the spike does show up in several samples, the reference set used may seem more stable in this area than the tested samples. This structural artifact can be removed by adding more samples to the reference set, allowing WISECONDOR to learn about the spikyness in this area.
