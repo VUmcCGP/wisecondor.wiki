@@ -42,6 +42,8 @@ When specifiying the output for test.py, it assumes you provide it a path includ
 The script was written rather rapidly and this never really seemed a problem to me. If you want to save this text output, the usual Unix approach (directing the output to a file) should suffice:
 `python test.py ./input.gcc ./output ./reference > ./output.txt`
 
+
+
 ## Understanding the output
 
 ### There is a list of calls that differ in number and results, what should I look at?
@@ -53,11 +55,10 @@ Indeed, there is a bit of a list:
 + Chromosome wide, aneuploidy test
 
 And well, it depends on how securely you are looking at the data. In general, the list right after `Windowed, aneuploidy test` should give the most reliable results for aneuploidy calling, while the `Windowed, bin test` attempts to provide a list of the areas on the chromosomes that are actually aberrated. The single bin methods are not very reliable as they are not sensitive enough for most samples, instead of combining the power of several bins, just a single bin is taken into account. Calls made are usually strongly deviating values, while most fetal aberrations are not deviating that much. <br />
-The last one, `Chromosome wide, aneuploidy test` appears to be way to sensitive for calling aneuploidy cases but has shown its use in a set of samples that had far too little fetal DNA: It somehow was able to point us to the right samples as they were reported with relatively high Z-scores in this part for the chromosomes that were aberrated.
-
-
-
-
+The last one, `Chromosome wide, aneuploidy test` appears to be way to sensitive for calling aneuploidy cases but has shown its use in a set of samples that had far too little fetal DNA: It somehow was able to point us to the right samples as their aberrated chromosomes showed up as more deviating values than usual using this approach.
 
 ### The plots are all the same size, it's hard to recognize chromosomes
-True, during development I just wanted a quick overview of my results without wasting any space so all chromosomes have their lengths scaled. An alternative was proposed by S.Ghesquiere, which shows every chromosome by it's real length and additional, detailed plots for chromosomes 13 18 and 21. We are looking into this approach and my incorporate this in the future. In the meanwhile, you are free to fork this project and make a pull-request, all your input is welcome.
+True, during development I just wanted a quick overview of my results without wasting any space so all chromosomes have their lengths scaled. An alternative was proposed by S.Ghesquiere, which shows every chromosome by it's real length and additional, detailed plots for chromosomes 13 18 and 21 next to their cytobands. We are looking into this approach and my incorporate this in the future. In the meanwhile, you are free to fork this project and make a pull-request, all your input is welcome.
+
+### What do the lines in Z-Score plots actually show?
+The deviation for any bin compared to its reference. The blue one shows the per bin tested deviations. To get a rough idea of the meaning of this, consider it this way: A high spike shows that that bin is strongly increased when compared to what it should be and what deviation is expected. A bin for which its reference set of bins has a lot of variation will therefore show a smaller spike than a bin that increased just as much but has a more stable set of reference bins. It is not a direct comparison, and it does not show the actual increase for any area, it shows how WISECONDOR looks at that area. Plots that show actual read frequencies for bins do not provide a lot of information as the small change in read depth caused by a fetal aberration often gets completely overruled by natural fluctuations in the read depth data.
