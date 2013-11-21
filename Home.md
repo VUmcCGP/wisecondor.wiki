@@ -24,6 +24,11 @@ This appears to show up on computers that do not have the Tcl/Tk toolkit install
 + Add these lines to the list: 
 `import matplotlib`
 `matplotlib.use('Agg')`
++ This fix was suggested by someone else, I need to look up your name but I'll credit you right here soon enough!
 
-### I specified an output, the script runs without errors but there is nothing there...
+### I specified an output, the script runs without errors but there is nothing in the output directory
 When specifiying the output for test.py, it assumes you provide it a path including a filename without an extension. The plots will take this path/file combination, add a dot, and add the plot type and pdf extension to it. As a result, providing a path such as `./output/` will result in output files such as `./output/.zscores.pdf`, which, in unix systems, end up being hidden because they start with a dot. Simply add a basic file name to the output path such as `./output/filename` and your files will show up. If you really need to see what hidden files you created, try pressing ctrl-h in a file browser to show hidden files.
+
+### I get a nice text output in my terminal but I want to save this to a file instead
+The script was written rather rapidly and this never really seemed a problem to me. If you want to save this text output, the usual Unix approach (directing the output to a file) should suffice:
+`python test.py ./input.gcc ./output ./reference > ./output.txt`
