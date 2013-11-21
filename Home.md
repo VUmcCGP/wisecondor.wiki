@@ -3,19 +3,19 @@ Hi, if you found this page you are probably looking for some additional informat
 For now, This page will just show some questions I've received on the script, which I'll answer to the best I can.
 
 ### I'm getting this Tk-something error:
->Plotting Z-Scores
-Traceback (most recent call last):
-  File "test.py", line 562, in <module>
-    plotResults(sample,markedBins,kept,kept2,outputBase,zScoresDict,zSmoothDict,blindsDict)
-  File "test.py", line 344, in plotResults
-    ax = plt.figure(2)
-  File "/usr/lib/pymodules/python2.6/matplotlib/pyplot.py", line 254, in figure
-    **kwargs) <br />
-  File "/usr/lib/pymodules/python2.6/matplotlib/backends/backend_tkagg.py", line 90, in new_figure_manager
-    window = Tk.Tk()
-  File "/usr/lib/python2.6/lib-tk/Tkinter.py", line 1646, in __init__
-    self.tk = _tkinter.create(screenName, baseName, className, interactive, wantobjects, useTk, sync, use)
-_tkinter.TclError: no display name and no $DISPLAY environment variable
+>Plotting Z-Scores <br />
+Traceback (most recent call last):<br />
+  File "test.py", line 562, in <module><br />
+    plotResults(sample,markedBins,kept,kept2,outputBase,zScoresDict,zSmoothDict,blindsDict)<br />
+  File "test.py", line 344, in plotResults<br />
+    ax = plt.figure(2)<br />
+  File "/usr/lib/pymodules/python2.6/matplotlib/pyplot.py", line 254, in figure<br />
+    **kwargs) <br /><br />
+  File "/usr/lib/pymodules/python2.6/matplotlib/backends/backend_tkagg.py", line 90, in new_figure_manager<br />
+    window = Tk.Tk()<br />
+  File "/usr/lib/python2.6/lib-tk/Tkinter.py", line 1646, in __init__<br />
+    self.tk = _tkinter.create(screenName, baseName, className, interactive, wantobjects, useTk, sync, use)<br />
+_tkinter.TclError: no display name and no $DISPLAY environment variable<br />
 
 This appears to show up on computers that do not have the Tcl/Tk toolkit installed, which is often the case on compute nodes (headless servers). An easy fix for this is to tell matplotlib to use another backend for its graphical work:
 
