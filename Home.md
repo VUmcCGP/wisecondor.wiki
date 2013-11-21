@@ -44,6 +44,13 @@ The script was written rather rapidly and this never really seemed a problem to 
 
 
 
+## Understanding the input
+
+### There is no read depth normalization, how can you compare samples this way?
+There is read depth normalization, but it's done implicitly by the LOWESS GC-Correction. I previously had a seperate step to normalize the data (which was only useful after applying the RETRO-filter due to the _read-towers_ or _spikes_ in the data), but I decided to remove it as I applied LOWESS using a division: 
+`correctedValue = sample[chrom][bin]/lowessCurve.pop(0)`
+As the actual read count of any bin gets scaled to about 1 using this step, the separate normalization step became obsolete, results with and without normalizing the data prior to GC-Correction showed no differences.
+
 ## Understanding the output
 
 ### There is a list of calls that differ in number and results, what should I look at?
