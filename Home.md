@@ -1,6 +1,13 @@
+## Welcome to the WISECONDOR Wiki
+
 Hi, if you found this page you are probably looking for some additional information on WISECONDOR.
 
+The algorithm used is described in the paper which can be found here:
+[WISECONDOR: detection of fetal aberrations from shallow sequencing maternal plasma based on a within-sample comparison scheme](http://nar.oxfordjournals.org/content/early/2013/10/28/nar.gkt992.short)
+
 For now, This page will just show some questions I've received on the script, which I'll answer to the best I can.
+
+## FAQ
 
 ### I'm getting this Tk-something error:
 >Plotting Z-Scores <br />
