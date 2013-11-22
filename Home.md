@@ -58,6 +58,9 @@ The data we obtained from our lab contains enough reads to allow us to use this 
 ### What happens if there is not enough fetal DNA present?
 Not much, WISECONDOR will probably not report any aberrated bins (not ones that are fetal anyway) but it won't check for fetal percentages, it simply assumes there is enough.
 
+### What many reads do I need for analysis?
+We believe about 12 million mappable reads is safe, in general 10 million seems enough and 8 million appears to be the absolute lower threshold. The more reads the merrier, keep in mind that a reduced amount of reads per bin increases the StandardDeviation for that bin relatively quickly when looking for small relative changes, thus decreasing WISECONDOR's sensitivity.
+
 ### I built a reference using relatively messy samples, what will a test on a good sample show me using this reference?
 Hard to predict, depends on what you call messy as well. If you use mostly the same protocol to prepare the samples in the laboratory , WISECONDOR may happily get along with your messy reference set: Any structurally comparable behaviour among bins can still be identified when building the reference set and if the tested sample has completely different read depths over all bins, but the bins identified in the reference still do behave structurally alike, the calls are not necessarily bad. <br />
 The problem occurs when the read depths over bins start to behave differently, which may happen when the workflow in a laboratory changes although even that may be less influential than expected. Still, the general Bio-Informatics rule applies here: <br />
@@ -74,7 +77,7 @@ Indeed, there is a bit of a list:
 + Chromosome wide, aneuploidy test
 
 And well, it depends on how securely you are looking at the data. In general, the list right after `Windowed, aneuploidy test` should give the most reliable results for aneuploidy calling, while the `Windowed, bin test` attempts to provide a list of the areas on the chromosomes that are actually aberrated. The `Single bin` methods are not very reliable as they are not sensitive enough for most samples, instead of combining the power of several bins, just a single bin is taken into account. Calls made are usually strongly deviating values, while most fetal aberrations are not deviating that much. <br />
-The last one, `Chromosome wide, aneuploidy test` appears to be way to sensitive for calling aneuploidy cases but has shown its use in a set of samples that had far too little fetal DNA: It somehow was able to point us to the right samples as their aberrated chromosomes showed up as more deviating values than usual using this approach.
+The last one, `Chromosome wide, aneuploidy test` appears to be way to sensitive for calling aneuploidy cases but has shown its use in a set of samples that had far too little fetal DNA: It somehow was able to point us to the right samples as their aberrated chromosomes showed up as more deviating values than usual using this approach. Do not, I repeat, **NOT** apply this test with a threshold of 3 to call aneuploid chromosomes, instead use it as a pointer to what chromosomes might be insufficiently deviating in other tests but needs someone to just look at the data and determine whether a aneuploidy was missed.
 
 ### There is always this warning about the _Average Allowed Deviation_, what does it mean?
 This line:
@@ -82,7 +85,7 @@ This line:
 often pops up in even the better samples. It is basically a single value that tries to give an impression of how reliable the sample is by calculating how much the read frequency needs to deviate on average before a call is made. If we were to calculate the StandardDeviation for all tested bins (compared to the reference bins for each of them), triple it, determine the percentual difference in read depth this StandardDeviation equals to and average this value over all bins within the sample, we get this number. It was meant to tell whether the applied tests made sense compared to how much the sample deviates from the reference set in general. <br />
 Right now, the warning is a bit too sensitive, it provides a warning even if the results are perfectly fine. Do take care though, values of 14% and higher usually mean the sample does give WISECONDOR some trouble. A better value has yet to be determined. <br />
 ##### But what if the reference set was messy?
-The number increases if the tested samples read depth behaviour structurally differs from the reference set. A 'messy' reference set and a 'stable', do not necessarily provide high numbers here, it just tells you how much the sample structurally differs from the tested set. <br /> 
+The number increases if the tested samples read depth behaviour structurally differs from the reference set. A 'messy' reference set and a 'stable' sample, do not necessarily provide high numbers here, it just tells you how much the sample structurally differs from the tested set. <br /> 
 A high number may be caused by a very stable reference set and a messy sample though, as a stable set may provide wrong information to WISECONDOR: bins that appear to behave the same only behave the same within this stable set.
 
 ### The plots are all the same size, it's hard to recognize chromosomes
