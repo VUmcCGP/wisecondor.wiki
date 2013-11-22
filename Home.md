@@ -1,5 +1,3 @@
-## Welcome to the WISECONDOR Wiki
-
 Hi, if you found this page you are probably looking for some additional information on WISECONDOR.
 
 The algorithm used is described in the paper which can be found here: <br />
