@@ -10,7 +10,7 @@ And well, it depends on how securely you are looking at the data. In general, th
 The last one, `Chromosome wide, aneuploidy test` appears to be way to sensitive for calling aneuploidy cases but has shown its use in a set of samples that had far too little fetal DNA: It somehow was able to point us to the right samples as their aberrated chromosomes showed up as more deviating values than usual using this approach. Do not, I repeat, **NOT** apply this test with a threshold of 3 to call aneuploid chromosomes, instead use it as a pointer to what chromosomes might be insufficiently deviating in other tests but needs someone to just look at the data and determine whether a aneuploidy was missed.
 
 ### Chromosome 19 seems aberrated!
-That is just a downside of this method: Chromosome 19 is a nuisance, it contains a lot of genes and because of that, it is relatively GC-rich. This causes the read frequency on this chromosome to behave differently from other chromosomes, giving WISECONDOR a very hard time to determine bins that behave alike.
+That is just a downside of this method: chromosome 19 is a nuisance, it contains a lot of genes and because of that, it is relatively GC-rich. This causes the read frequency on this chromosome to behave differently from other chromosomes, giving WISECONDOR a very hard time to determine bins that behave alike.
 In general, calls on chromosome 19 can be ignored, a fetus is unlikely to survive an aberration on this chromosome.
 
 ### There is always this warning about the _Average Allowed Deviation_, what does it mean?
