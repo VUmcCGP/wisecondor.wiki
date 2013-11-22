@@ -5,7 +5,7 @@ The algorithm used is described in the paper which can be found here: <br />
 
 For now, These pages will just show some questions I've received on the script, which I'll answer to the best I can.
 
+[[Does WISECONDOR ... ?]] <br />
 [[Getting WISECONDOR to work]] <br />
 [[Understanding the input]] <br />
 [[Understanding the output]] <br />
-[[Does WISECONDOR ... ?]]
