@@ -33,6 +33,7 @@ This appears to show up on computers that do not have the Tcl/Tk toolkit install
 `import matplotlib` <br />
 `matplotlib.use('Agg')` <br />
 
+As the plots seem to differ slightly using this back-end I preferred not to make it the default until everything is tested to work correctly using this.
 _This fix was suggested by W.Y.Leung, thank you!_
 
 ### I specified an output, the script runs without errors but there is nothing in the output directory
