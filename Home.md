@@ -7,6 +7,5 @@ For now, These pages will just show some questions about WISECONDOR I have recei
 
 [[Does WISECONDOR ... ?]] <br />
 [[Getting WISECONDOR to work]] <br />
-[[Versions of tools and packages]] <br />
 [[Understanding the input]] <br />
 [[Understanding the output]] <br />
