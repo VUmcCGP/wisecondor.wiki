@@ -1,3 +1,24 @@
+### I specified an output, the script runs without errors but there is nothing in the output directory
+When specifiying the output for test.py, it assumes you provide it a path including a filename without an extension. The plots will take this path/file combination, add a dot, and add the plot type and pdf extension to it. As a result, providing a path such as `./output/` will result in output files such as `./output/.zscores.pdf`, which, in unix systems, end up being hidden because they start with a dot. Simply add a basic file name to the output path such as `./output/filename` and your files will show up. If you really need to see what hidden files you created, try pressing ctrl-h in a file browser to show hidden files.
+
+### I get a nice text output in my terminal but I want to save this to a file instead
+The script was written rather rapidly and this never really seemed a problem to me. If you want to save this text output, the usual Unix approach (directing the output to a file) should suffice:
+`python test.py ./input.gcc ./output ./reference > ./output.txt`
+
+### Do I need to use specific versions of the packages/tools/dependencies? 
+As stated in the README, WISECONDOR was developed and tested using Python2.7. Below you will find the versions of the other tools used:
+
++ Numpy    1:1.6.2-1ubuntu1 (quantal)
++ Matplotlib    1.1.1-1 (quantal)
++ Biopython    1.60-0ubuntu1 (quantal)
++ Samtools    0.1.18
++ BWA    0.6.2
++ SOAP2    2.21
+
+We have seen deviating results when using different versions of Numpy (also tested 1:1.6.1-6ubuntu1 precise). The older version seemed to result in slightly smaller calls. This is probably caused by the difference in handling the empty bins in the script. We recommend the use of the newer version.
+We have not yet tested WISECONDOR using other versions of the other tools. We are always interested in your experiences and observations using different versions.
+
+## OLD
 ### I'm getting this Tk-something error:
 >Plotting Z-Scores <br />
 Traceback (most recent call last):<br />
@@ -23,23 +44,3 @@ This appears to show up on computers that do not have the Tcl/Tk toolkit install
 
 As the plots seem to differ slightly using this back-end I preferred not to make it the default until everything is tested to work correctly using this.
 _This fix was suggested by W.Y.Leung, thank you!_
-
-### I specified an output, the script runs without errors but there is nothing in the output directory
-When specifiying the output for test.py, it assumes you provide it a path including a filename without an extension. The plots will take this path/file combination, add a dot, and add the plot type and pdf extension to it. As a result, providing a path such as `./output/` will result in output files such as `./output/.zscores.pdf`, which, in unix systems, end up being hidden because they start with a dot. Simply add a basic file name to the output path such as `./output/filename` and your files will show up. If you really need to see what hidden files you created, try pressing ctrl-h in a file browser to show hidden files.
-
-### I get a nice text output in my terminal but I want to save this to a file instead
-The script was written rather rapidly and this never really seemed a problem to me. If you want to save this text output, the usual Unix approach (directing the output to a file) should suffice:
-`python test.py ./input.gcc ./output ./reference > ./output.txt`
-
-### Do I need to use specific versions of the packages/tools/dependencies? 
-As stated in the README, WISECONDOR was developed and tested using Python2.7. Below you will find the versions of the other tools used:
-
-+ Numpy    1:1.6.2-1ubuntu1 (quantal)
-+ Matplotlib    1.1.1-1 (quantal)
-+ Biopython    1.60-0ubuntu1 (quantal)
-+ Samtools    0.1.18
-+ BWA    0.6.2
-+ SOAP2    2.21
-
-We have seen deviating results when using different versions of Numpy (also tested 1:1.6.1-6ubuntu1 precise). The older version seemed to result in slightly smaller calls. This is probably caused by the difference in handling the empty bins in the script. We recommend the use of the newer version.
-We have not yet tested WISECONDOR using other versions of the other tools. We are always interested in your experiences and observations using different versions.
