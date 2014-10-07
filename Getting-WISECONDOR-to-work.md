@@ -1,3 +1,8 @@
+### Naming files
+Pre-gc-corrected sample files are generally named .pickle, after gc-correction the scripts assume file extensions to be .gcc. Choosing any other name, including .pickle, will result in errors liks these:
+`iLen = max([len(controls[key][iChrom]) for key in controls.keys()])
+ValueError: max() arg is an empty sequence` when trying to create a new reference table from your dataset.
+
 ### I specified an output, the script runs without errors but there is nothing in the output directory
 When specifiying the output for test.py, it assumes you provide it a path including a filename without an extension. The plots will take this path/file combination, add a dot, and add the plot type and pdf extension to it. As a result, providing a path such as `./output/` will result in output files such as `./output/.zscores.pdf`, which, in unix systems, end up being hidden because they start with a dot. Simply add a basic file name to the output path such as `./output/filename` and your files will show up. If you really need to see what hidden files you created, try pressing ctrl-h in a file browser to show hidden files.
 
