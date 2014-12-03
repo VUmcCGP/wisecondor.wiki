@@ -115,7 +115,7 @@ Without training on data first, WISECONDOR cannot run. If you already have creat
 
 	$SCRIPT_PYTHON $SCRIPT_WC_NEWREF \
 		$DIR_REFSAMPLES \
-		$WC_REFERENCE
+		$FILE_WC_REFERENCE
 
 
 ## Testing a sample
@@ -123,7 +123,7 @@ If we want to test a sample using a previously created reference, appoint the te
 
 	$SCRIPT_PYTHON $SCRIPT_WC_TEST \
 		$FILE_OUTPUT.gcc \
-		$WC_REFERENCE \
+		$FILE_WC_REFERENCE \
 		$FILE_OUTPUT.plot \
 		>> $FILE_OUTPUT.log
 
