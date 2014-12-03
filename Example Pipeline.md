@@ -60,7 +60,7 @@ We map our reads:
 		-t $ARG_BWA_THREADS \
 		$FILE_REFERENCE \
 		$FILE_INPUT \
-		"-f" $FILE_OUTPUT.sai \
+		-f $FILE_OUTPUT.sai \
 		-n 0 \
 		-k 0
 
