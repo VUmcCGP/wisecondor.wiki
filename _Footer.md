@@ -1,1 +1,0 @@
-**CAUTION: I wrote this page in a single day based on what I have made previously, it might still contain errors. If you find any, please let me know so I can fix it.**
