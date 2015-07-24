@@ -127,7 +127,7 @@ If we want to test a sample using a previously created reference, appoint the te
 		$FILE_OUTPUT.plot \
 		>> $FILE_OUTPUT.log
 
-To plot the previously test results:
+To plot these test results:
 
 	$SCRIPT_PYTHON $SCRIPT_WC_PLOT \
 		$FILE_OUTPUT.plot \
