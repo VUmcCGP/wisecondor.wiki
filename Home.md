@@ -9,5 +9,6 @@ For now, These pages will just show some questions about WISECONDOR I have recei
 [[Getting WISECONDOR to work]] <br />
 [[Understanding the input]] <br />
 [[Understanding the output]] <br />
+[[View results]] <br />
 
 To help people getting started, I created an [[Example Pipeline]]
