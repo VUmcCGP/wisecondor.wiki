@@ -7,7 +7,7 @@ The algorithm used is described in the paper which can be found here: <br />
 
 # Quick guide
 
-If you are not very tech-savvy, I created an automated script to solve most complications in running WISECONDOR: [[WISECONDOR on autopilot: run.sh]]. Be aware of its limitations: although it usually runs without issues, you have no control over the options and arguments available to tweak WISECONDOR to your likings.
+If you are not very tech-savvy, I created an automated script to solve most complications: [[WISECONDOR on autopilot: run.sh]]. Be aware of its limitations: although it usually runs without issues, you have no control over the options and arguments available to tweak WISECONDOR to your likings.
 
 # Detailed information
 [[Does WISECONDOR ... ?]] <br />
