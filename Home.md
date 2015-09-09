@@ -12,3 +12,5 @@ For now, These pages will just show some questions about WISECONDOR I have recei
 [[View results]] <br />
 
 To help people getting started, I created an [[Example Pipeline]]
+
+Additionally, I created an automated script to solve most complications in running WISECONDOR: [[WISECONDOR on autopilot: run.sh]]
