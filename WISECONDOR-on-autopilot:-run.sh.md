@@ -25,7 +25,7 @@ For every step, it tests if the result already exists. If so, the step is skippe
 ### Short answer
 
 1. Turn your samples into sorted `.bam` files.
-2. Run it. 
+2. `./run.sh`. 
 3. Follow remarks if it complains.
 4. See step 2.
 
@@ -36,8 +36,8 @@ For every step, it tests if the result already exists. If so, the step is skippe
 1. Run it: `./run.sh`.
 2. Enter root (sudo) password if it tells you to.
 3. Put reference `*.fasta` file in `./dataFiles`.
-4. Put sorted reference sample `*.bam` files in `./refSamples`.
-5. Put sorted test sample `*.bam` files in `./testSamples`.
+4. Put sorted reference sample `*.bam` and `*.bai` files in `./refSamples`.
+5. Put sorted test sample `*.bam` and `*.bai` files in `./testSamples`.
 6. Run it: `./run.sh`.
 7. Wait until it tells you it's finished. If it complains, see short answer.
 8. Find your results in `./testSamples`.
