@@ -31,7 +31,8 @@ For every step, it tests if the result already exists. If so, the step is skippe
 
 ### More extensive answer
 
-0. Change to the directory you put WISECONDOR in: `cd ./wisecondor/`
+0. Open a terminal.
+0. Change to the directory you put WISECONDOR in: `cd ./wisecondor/`.
 1. Run it: `./run.sh`.
 2. Enter root (sudo) password if it tells you to.
 3. Put reference `*.fasta` file in `./dataFiles`.
