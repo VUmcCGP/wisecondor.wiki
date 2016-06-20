@@ -17,3 +17,7 @@ If you are not very tech-savvy, I created an automated script to solve most comp
 [[View results]] <br />
 
 To help people getting started, I created an [[Example Pipeline]]
+
+# Additional downloads
+I received word that an Ion Torrent plugin for WISECONDOR is now available. I have no such device myself so I cannot provide support but you can find the project here: <br />
+[Ion-WISECONDORr](https://github.com/dridk/ion-wisecondor)
