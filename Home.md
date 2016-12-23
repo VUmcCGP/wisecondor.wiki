@@ -6,7 +6,8 @@ The algorithm used is described in the paper which can be found here: <br />
 [WISECONDOR: detection of fetal aberrations from shallow sequencing maternal plasma based on a within-sample comparison scheme](http://nar.oxfordjournals.org/content/early/2013/10/28/nar.gkt992.short)
 
 # Master version (new)
-When updating to the new version, follow the README.md file in the repository. To understand the output, read [[Plots]] to understand the new type of plotting provided.  
+When updating to the new version, follow the README.md file in the repository.  
+To understand the output, read [[Plots]] to understand the new type of plotting provided.  
 While the README.md does contain a changelist, the method changes are better described on the [[Methods]] page.  
 Additionally, if you want to look into WISECONDOR closely, improve or customize the scripts, you may enjoy this detailed explanation of the files WISECONDOR now creates: [[File format]].
 
